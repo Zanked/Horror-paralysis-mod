@@ -23,7 +23,12 @@ jobs:
 
       - name: Unzip project
         run: |
-          unzip -q -o sleep_paralysis_project_v1_1.zip -d unpacked
+          ZIP=$(find . -name "*.zip" -not -path "./.git/*" | head -n 1)
+          echo "Found: $ZIP"
+          if [ -z "$ZIP" ]; then
+            echo "ZIP not found in repo!"; ls -R; exit 1
+          fi
+          unzip -q -o "$ZIP" -d unpacked
           ls unpacked
 
       - name: Build jar
